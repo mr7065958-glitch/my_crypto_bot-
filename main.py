@@ -22,22 +22,22 @@ PUBLIC_URL = os.getenv("RENDER_EXTERNAL_URL", "https://my-crypto-bot-l0yf.onrend
 SYMBOLS = ["BTCUSDT", "ETHUSDT"]
 TIMEFRAME = "5"
 CHECK_INTERVAL_MINUTES = 5
-SIGNAL_COOLDOWN_SECONDS = 600
-OPPOSITE_COOLDOWN_SECONDS = 1800
+SIGNAL_COOLDOWN_SECONDS = 300      # ۵ دقیقه
+OPPOSITE_COOLDOWN_SECONDS = 900    # ۱۵ دقیقه
 
 LEVELS = {
     "BTCUSDT": {"sl": 150, "tp1": 150, "tp2": 300, "tp3": 450},
     "ETHUSDT": {"sl": 5, "tp1": 5, "tp2": 10, "tp3": 15},
 }
 
-# پارامترهای تعادلی برای ۷-۸ سیگنال در روز
-BAND_PROXIMITY_PCT = 0.0030   # ۰.۳٪
-MIN_BODY_PCT = 0.0010         # ۰.۱٪
-MOMENTUM_PCT = 0.0005         # ۰.۰۵٪
+# پارامترهای آسون‌تر شده برای سیگنال‌های بیشتر
+BAND_PROXIMITY_PCT = 0.0050   # ۰.۵٪
+MIN_BODY_PCT = 0.0005         # ۰.۰۵٪
+MOMENTUM_PCT = 0.0002         # ۰.۰۲٪
 
 RSI_PERIOD = 14
-RSI_BUY_MAX = 70
-RSI_SELL_MIN = 30
+RSI_BUY_MAX = 75
+RSI_SELL_MIN = 25
 
 MONITOR_INTERVAL_SECONDS = 5
 
@@ -419,5 +419,5 @@ if __name__ == "__main__":
 
     threading.Thread(target=run_scheduler, daemon=True).start()
     threading.Thread(target=live_monitor_loop, daemon=True).start()
-    print("Crypto Futures Bot is running (balanced mode)... 🚀")
+    print("Crypto Futures Bot is running (easier mode)... 🚀")
     run_server()
